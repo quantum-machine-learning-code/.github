@@ -8,9 +8,11 @@
 """
 from __future__ import annotations
 
+import os
 import shutil
 import struct
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -24,22 +26,24 @@ VARIANTS = [
     ("quantum-avatar-dark.png", "#0d1117", "#f0f6fc", False),
 ]
 
-BROWSERS = [
-    r"C:/Program Files/Google/Chrome/Application/chrome.exe",
-    r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-    r"C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-]
-
 
 def find_browser() -> str:
-    for p in BROWSERS:
-        if Path(p).exists():
-            return p
-    for name in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge"):
+    env_bin = os.environ.get("QML_HEADLESS_BROWSER")
+    if env_bin and Path(env_bin).exists():
+        return env_bin
+    for name in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge"):
         found = shutil.which(name)
         if found:
             return found
-    raise SystemExit("找不到 Chrome / Edge，无法渲染 SVG")
+    if sys.platform == "win32":
+        for p in (
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        ):
+            if Path(p).exists():
+                return p
+    raise SystemExit("找不到 Chrome / Chromium / Edge，可设置 QML_HEADLESS_BROWSER 环境变量指定路径")
 
 
 def main() -> None:

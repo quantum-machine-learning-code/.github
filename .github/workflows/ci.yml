@@ -16,3 +16,7 @@ jobs:
           python-version: "3.11"
       - name: Compile-check render script
         run: python3 -m py_compile assets/render_assets.py
+      - name: Lint with ruff
+        run: |
+          python3 -m pip install ruff
+          ruff check .
