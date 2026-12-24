@@ -4,9 +4,10 @@
 
 ## Pointers (Follow On Demand)
 
-- `profile/README.md` & `profile/README_EN.md` — Bilingual org landing pages (must remain structurally mirrored).
+- **Umbrella Workspace Upward Check**: Directory-based rule loaders stop at `.git`. Before cross-repo coordination, inspect `../AGENTS.md` via `git rev-parse --show-superproject-working-tree` or ancestor directory traversal.
+- `profile/README.md` & `profile/README_EN.md` — Bilingual org landing pages (must remain structurally mirrored; verified by `scripts/check_profile_mirror.py`).
 - `assets/render_assets.py` — Cross-platform headless SVG-to-PNG renderer (honors `QML_HEADLESS_BROWSER` / `PATH`).
-- Child repos: `quantum-mnist/AGENTS.md` & `quantum-llm/AGENTS.md` — Repo-specific invariants and verification commands.
+- Child repos: `../quantum-mnist/AGENTS.md` & `../quantum-llm/AGENTS.md` (with `docs/README.md` ledgers) — Repo-specific invariants and verification commands.
 
 ## Organization-Wide Invariants
 
@@ -22,6 +23,7 @@
 ## Verification Commands
 
 ```bash
-python3 -m py_compile assets/render_assets.py
+python3 -m py_compile assets/render_assets.py scripts/check_profile_mirror.py
+python3 scripts/check_profile_mirror.py
 ruff check .
 ```
